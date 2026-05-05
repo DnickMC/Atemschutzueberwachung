@@ -1,0 +1,31 @@
+name: Release ZIP erstellen
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Versionsnummer aus Tag lesen
+        id: version
+        run: echo "VERSION=${GITEA_REF_NAME}" >> $GITEA_ENV
+
+      - name: Release-ZIP erstellen
+        run: |
+          zip -r "Atemschutzueberwachung_${{ env.VERSION }}.zip" . \
+            --exclude ".git/*" \
+            --exclude ".gitea/*" \
+            --exclude "*.zip"
+
+      - name: Release anlegen & ZIP hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: "Atemschutzueberwachung_${{ env.VERSION }}"
+          path: "Atemschutzueberwachung_${{ env.VERSION }}.zip"
