@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atemschutzüberwachung</title>
+  <link rel="stylesheet" href="css/atemschutzueberwachung.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <form id="main-form" autocomplete="off">
+    <table border="2" id="schutz-form">
+      <tbody>
+
+        <!-- ── Titelzeile ──────────────────────────────── -->
+        <tr>
+          <td colspan="6" class="table-title rand-unten">
+            <span id="table-subtitle">Atemschutzüberwachung</span>
+          </td>
+        </tr>
+
+        <!-- ── Einsatzkopfdaten: Labels ───────────────── -->
+        <tr class="pflicht">
+          <th class="rand-rechts"><label for="Einsatzort">Einsatzort</label></th>
+          <th class="rand-rechts"><label for="Datum">Datum</label></th>
+          <th class="rand-rechts"><label for="Protokollführer">Protokollführer</label></th>
+          <th colspan="2" class="rand-rechts"><label for="Einsatzleiter">Einsatzleiter</label></th>
+          <th><label for="EinsatzID">Einsatznr</label></th>
+        </tr>
+
+        <!-- ── Einsatzkopfdaten: Eingaben ─────────────── -->
+        <tr class="pflicht rand-unten">
+          <td class="rand-rechts">
+            <input id="Einsatzort" type="text" class="pflichtfeld" placeholder="Adresse" required />
+          </td>
+          <td class="rand-rechts">
+            <input id="Datum" type="date" class="pflichtfeld" readonly />
+          </td>
+          <td class="rand-rechts">
+            <input id="Protokollführer" type="text" class="pflichtfeld" placeholder="Name" required />
+          </td>
+          <td colspan="2" class="rand-rechts">
+            <input id="Einsatzleiter" type="text" class="pflichtfeld" placeholder="Name" required />
+          </td>
+          <td>
+            <input id="EinsatzID" type="text" class="pflichtfeld" placeholder="Nr" required />
+          </td>
+        </tr>
+
+        <!-- ── Rufnamen (wird per JS befüllt) ─────────── -->
+        <tr class="pflicht">
+          <th>Rufname:</th>
+          <td class="rand-rechts rufname-cell" data-name="rufname1"></td>
+          <th>Rufname:</th>
+          <td class="rand-rechts rufname-cell" data-name="rufname2"></td>
+          <th>Rufname:</th>
+          <td class="rufname-cell" data-name="rufname3"></td>
+        </tr>
+
+        <!-- ── Angeschlossen Uhrzeit ───────────────────── -->
+        <tr class="pflicht">
+          <th colspan="2" class="rand-rechts">Angeschlossen Uhrzeit</th>
+          <th colspan="2" class="rand-rechts">Angeschlossen Uhrzeit</th>
+          <th colspan="2">Angeschlossen Uhrzeit</th>
+        </tr>
+        <tr class="pflicht">
+          <td colspan="2" class="rand-rechts">
+            <input type="time" class="pflichtfeld" aria-label="Angeschlossen Uhrzeit Trupp 1" />
+          </td>
+          <td colspan="2" class="rand-rechts">
+            <input type="time" class="beschreibbar" aria-label="Angeschlossen Uhrzeit Trupp 2" />
+          </td>
+          <td colspan="2">
+            <input type="time" class="beschreibbar" aria-label="Angeschlossen Uhrzeit Trupp 3" />
+          </td>
+        </tr>
+
+        <!-- ── Anfangsdruck ────────────────────────────── -->
+        <tr class="pflicht">
+          <th colspan="2" class="rand-rechts">Druck</th>
+          <th colspan="2" class="rand-rechts">Druck</th>
+          <th colspan="2">Druck</th>
+        </tr>
+        <tr class="pflicht">
+          <th>Truppführer</th>
+          <th class="rand-rechts">Truppmann</th>
+          <th>Truppführer</th>
+          <th class="rand-rechts">Truppmann</th>
+          <th>Truppführer</th>
+          <th>Truppmann</th>
+        </tr>
+        <tr class="pflicht">
+          <td><input type="number" class="pflichtfeld druck-initial" aria-label="Druck Truppführer 1" required /></td>
+          <td class="rand-rechts"><input type="number" class="beschreibbar druck-field" aria-label="Druck Truppmann 1" /></td>
+          <td><input type="number" class="beschreibbar druck-field" aria-label="Druck Truppführer 2" /></td>
+          <td class="rand-rechts"><input type="number" class="beschreibbar druck-field" aria-label="Druck Truppmann 2" /></td>
+          <td><input type="number" class="beschreibbar druck-field" aria-label="Druck Truppführer 3" /></td>
+          <td><input type="number" class="beschreibbar druck-field" aria-label="Druck Truppmann 3" /></td>
+        </tr>
+
+        <!-- ── Druck nach 5 Minuten ────────────────────── -->
+        <tr>
+          <th colspan="2" class="rand-rechts">Druck nach 5 Minuten</th>
+          <th colspan="2" class="rand-rechts">Druck nach 5 Minuten</th>
+          <th colspan="2">Druck nach 5 Minuten</th>
+        </tr>
+        <tr>
+          <td><input type="number" class="beschreibbar druck-field" /></td>
+          <td class="rand-rechts"><input type="number" class="beschreibbar druck-field" /></td>
+          <td><input type="number" class="beschreibbar druck-field" /></td>
+          <td class="rand-rechts"><input type="number" class="beschreibbar druck-field" /></td>
+          <td><input type="number" class="beschreibbar druck-field" /></td>
+          <td><input type="number" class="beschreibbar druck-field" /></td>
+        </tr>
+
+        <!-- ── Druck nach 10 Minuten ───────────────────── -->
+        <tr>
+          <th colspan="2" class="rand-rechts">Druck nach 10 Minuten</th>
+          <th colspan="2" class="rand-rechts">Druck nach 10 Minuten</th>
+          <th colspan="2">Druck nach 10 Minuten</th>
+        </tr>
+        <tr>
+          <td><input type="number" class="beschreibbar druck-field" /></td>
+          <td class="rand-rechts"><input type="number" class="beschreibbar druck-field" /></td>
+          <td><input type="number" class="beschreibbar druck-field" /></td>
+          <td class="rand-rechts"><input type="number" class="beschreibbar druck-field" /></td>
+          <td><input type="number" class="beschreibbar druck-field" /></td>
+          <td><input type="number" class="beschreibbar druck-field" /></td>
+        </tr>
+
+        <!-- ── Druck nach 15 Minuten ───────────────────── -->
+        <tr>
+          <th colspan="2" class="rand-rechts">Druck nach 15 Minuten</th>
+          <th colspan="2" class="rand-rechts">Druck nach 15 Minuten</th>
+          <th colspan="2">Druck nach 15 Minuten</th>
+        </tr>
+        <tr>
+          <td><input type="number" class="beschreibbar druck-field" /></td>
+          <td class="rand-rechts"><input type="number" class="beschreibbar druck-field" /></td>
+          <td><input type="number" class="beschreibbar druck-field" /></td>
+          <td class="rand-rechts"><input type="number" class="beschreibbar druck-field" /></td>
+          <td><input type="number" class="beschreibbar druck-field" /></td>
+          <td><input type="number" class="beschreibbar druck-field" /></td>
+        </tr>
+
+        <!-- ── Druck nach Ablegen ──────────────────────── -->
+        <tr class="pflicht">
+          <th colspan="2" class="rand-rechts">Druck nach Ablegen</th>
+          <th colspan="2" class="rand-rechts">Druck nach Ablegen</th>
+          <th colspan="2">Druck nach Ablegen</th>
+        </tr>
+        <tr class="pflicht">
+          <td><input type="number" class="pflichtfeld druck-field" placeholder="0" /></td>
+          <td class="rand-rechts"><input type="number" class="beschreibbar druck-field" /></td>
+          <td><input type="number" class="beschreibbar druck-field" /></td>
+          <td class="rand-rechts"><input type="number" class="beschreibbar druck-field" /></td>
+          <td><input type="number" class="beschreibbar druck-field" /></td>
+          <td><input type="number" class="beschreibbar druck-field" /></td>
+        </tr>
+
+        <!-- ── Abgelegt Uhrzeit ────────────────────────── -->
+        <tr class="pflicht">
+          <th colspan="2" class="rand-rechts">Abgelegt Uhrzeit</th>
+          <th colspan="2" class="rand-rechts">Abgelegt Uhrzeit</th>
+          <th colspan="2">Abgelegt Uhrzeit</th>
+        </tr>
+        <tr class="pflicht">
+          <td colspan="2" class="rand-rechts"><input type="time" class="pflichtfeld" /></td>
+          <td colspan="2" class="rand-rechts"><input type="time" class="beschreibbar" /></td>
+          <td colspan="2"><input type="time" class="beschreibbar" /></td>
+        </tr>
+
+        <!-- ── Namen ───────────────────────────────────── -->
+        <tr class="pflicht">
+          <th>Name Truppführer</th>
+          <th class="rand-rechts">Name Truppmann</th>
+          <th>Name Truppführer</th>
+          <th class="rand-rechts">Name Truppmann</th>
+          <th>Name Truppführer</th>
+          <th>Name Truppmann</th>
+        </tr>
+        <tr class="pflicht">
+          <td><input type="text" class="pflichtfeld" required /></td>
+          <td class="rand-rechts"><input type="text" class="beschreibbar" /></td>
+          <td><input type="text" class="beschreibbar" /></td>
+          <td class="rand-rechts"><input type="text" class="beschreibbar" /></td>
+          <td><input type="text" class="beschreibbar" /></td>
+          <td><input type="text" class="beschreibbar" /></td>
+        </tr>
+
+        <!-- ── Bemerkungen ─────────────────────────────── -->
+        <tr>
+          <th colspan="2" class="rand-rechts">Bemerkung</th>
+          <th colspan="2" class="rand-rechts">Bemerkung</th>
+          <th colspan="2">Bemerkung</th>
+        </tr>
+        <tr>
+          <td colspan="2" class="rand-rechts">
+            <textarea class="beschreibbar auto-expand" rows="3"></textarea>
+          </td>
+          <td colspan="2" class="rand-rechts">
+            <textarea class="beschreibbar auto-expand" rows="3"></textarea>
+          </td>
+          <td colspan="2">
+            <textarea class="beschreibbar auto-expand" rows="3"></textarea>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </form>
+
+  <div class="button-bar">
+    <button id="btn-export" type="button">📄 Exportieren als PDF</button>
+    <button id="btn-reset" type="button">🔄 Reset</button>
+    <span class="author-note">
+      Erstellt von <a href="https://github.com/dnickmc" target="_blank" rel="noopener noreferrer">Dominik Mau</a>
+    </span>
+  </div>
+
+  <script src="js/atemschutzueberwachung.js" defer></script>
+</body>
+</html>

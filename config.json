@@ -1,0 +1,15 @@
+{
+  "title": "Atemschutzüberwachung",
+  "subtitle": "Feuerwehr Herford",
+  "rufname_freitext": false,
+  "vehicles": [
+    { "group": "BF - HLF 20",    "slots": ["AGT 1", "AGT 2", "AGT 3"], "callsign_prefix": "1/HLF-1"  },
+    { "group": "BF - MTF",        "slots": ["AGT 1", "AGT 2", "AGT 3"], "callsign_prefix": "1/MTF-1"  },
+    { "group": "BF - TLF 4000",   "slots": ["AGT"],                     "callsign_prefix": "1/TLF-1"  },
+    { "group": "FF - HLF 20",     "slots": ["AGT 1", "AGT 2", "AGT 3"], "callsign_prefix": "4/HLF-1" },
+    { "group": "FF - LF 20",      "slots": ["AGT 1", "AGT 2", "AGT 3"], "callsign_prefix": "4/LF-1"  },
+    { "group": "Sicherungstrupp", "slots": ["Sicherungstr. 1", "Sicherungstr. 2", "Sicherungstr. 3"], "callsign_prefix": null }
+  ],
+  "pressure": { "min": 0, "max": 330, "default_initial": 300 },
+  "export": { "pdf_filename": "Atemschutzueberwachung" }
+}
